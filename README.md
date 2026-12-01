@@ -6,13 +6,12 @@ a step-by-step Jupyter notebook, a **playable game** (browser and terminal) and 
 > **Everything is SIMULATED.** The weather file is synthetic and the water/yield model is an uncalibrated prototype, not a validated rice-growth model.
 > Results say nothing about real yield until field trials. Hardware (ESP32) is future work.
 
-## Is advanced RL used?
-Yes, in these parts:
+
 - **DQN and Double DQN**, implemented from scratch in NumPy (no PyTorch needed): neural network, experience replay, target network, Huber loss, Adam, ε-greedy.
 - **Hierarchical control** (extension): a reservoir-release agent sits above rule-based canal and field dynamics.
 - **Safe RL**: an independent safety layer can reject any action (reservoir empty, field already too wet).
 
-Not implemented: PPO and multi-agent RL (listed as future work).
+
 
 ## Quick start
 ```bash
