@@ -1,11 +1,6 @@
 # AquaZero – Reinforcement Learning for Smart Paddy Irrigation
 
-A complete, downloadable semester project: a paddy-field simulator, tabular and **deep RL (DQN, Double DQN)** agents, baseline controllers, a separate weather dataset,
-a step-by-step Jupyter notebook, a **playable game** (browser and terminal) and a hierarchical reservoir extension.
-
-> **Everything is SIMULATED.** The weather file is synthetic and the water/yield model is an uncalibrated prototype, not a validated rice-growth model.
-> Results say nothing about real yield until field trials. Hardware (ESP32) is future work.
-
+A paddy-field simulator, tabular and **deep RL (DQN, Double DQN)** agents
 
 - **DQN and Double DQN**, implemented from scratch in NumPy (no PyTorch needed): neural network, experience replay, target network, Huber loss, Adam, ε-greedy.
 - **Hierarchical control** (extension): a reservoir-release agent sits above rule-based canal and field dynamics.
@@ -72,20 +67,7 @@ Baselines: fixed schedule (15 mm every 2 days), generic threshold (depth < 10 mm
 - **Reward ablation** (Q-learning): tripling the water cost cut water from 506 to 412 L with yield index 99.0; removing the water cost raised stress steps from 1.1 to 6.0. The reward weights change the trade-off, so the score weighting is a design choice, not a fact of nature.
 - The hierarchical basin agent (tabular, short demo training) did **not** beat the demand-following rule; it is a prototype.
 
-## Game
-**Browser (`streamlit run app.py`)**: pick a weather scenario and an unseen season, then choose 0 / 5 / 10 / 15 mm every 6 hours (or repeat a choice for a day), ask the AI for advice, or let the AI finish. A live depth chart shows the target band, safety-layer blocks appear as messages, and a final leaderboard compares you with the fixed schedule, threshold, AWD rule and the trained AI on the same weather.
-**Terminal (`python play_cli.py`)**: type `0–3`, `a` (advice), `d` (repeat your last choice for a day) or `q` (AI finishes).
-**Notebook (Step 9)**: set `INTERACTIVE = True` to play inside Jupyter.
-
 ## Dataset
 `data/weather_dataset.csv` is synthetic (columns, size and how to substitute NASA POWER / IMD / TNAU data are in `data/DATA_CARD.md`). Only rainfall and temperature are used.
 
-## Known limitations
-- Synthetic weather; uncalibrated evapotranspiration, percolation, stage bands and yield index.
-- Perfect 1-day rain forecast; real fields are partially observable (sensor noise).
-- One simulated plot per policy; no physical replication.
-- The 6-hour decision interval and reward weights were not tuned for real conditions.
-- The Streamlit interface was not launched in the build environment (Streamlit was not installable there); its game logic is the same `aquazero/game.py` that was tested through the terminal game and the notebook.
 
-## Future work
-PPO, multi-agent canal allocation, calibration with TNAU/NASA POWER/IMD data, real forecast uncertainty, ESP32 shadow-mode validation, then human-approved and supervised automatic control behind the safety controller.
