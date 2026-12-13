@@ -1,3 +1,7 @@
+**Pallanguzhi-AlphaGo:** an AlphaGo-inspired AI for the traditional Tamil mancala game, written in NumPy for Google Colab.  
+It combines supervised learning, self-play reinforcement learning, a value network and PUCT-based Monte Carlo Tree Search.  
+It starts from synthetic minimax games, then collects user games and retrains, promoting a new model only if it beats the current one in evaluation matches.
+
 # AquaZero – Reinforcement Learning for Smart Paddy Irrigation
 
 A paddy-field simulator, tabular and **deep RL (DQN, Double DQN)** agents
